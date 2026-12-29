@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Operación de siniestros, Dynamic</title>
+<script defer src="src/reportar.js?v=0.10.0-4a6061db"></script>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ui/movimiento.css?v=0.10.0-4a6061db">
+<link rel="stylesheet" href="ui/tiempo.css?v=0.10.0-4a6061db">
+<link rel="stylesheet" href="ui/era.css?v=0.10.0-4a6061db">
+<link rel="stylesheet" href="ui/figuras.css?v=0.10.0-4a6061db">
+<link rel="stylesheet" href="ui/acceso.css?v=0.10.0-4a6061db">
+<link rel="stylesheet" href="ui/estilos.css?v=0.10.0-4a6061db">
+<script src="src/arranque.js?v=0.10.0-4a6061db"></script>
+<script src="src/tema.js?v=0.10.0-4a6061db"></script>
+<script defer src="src/movimiento.js?v=0.10.0-4a6061db"></script>
+<script defer src="src/tiempo.js?v=0.10.0-4a6061db"></script>
+<script defer src="src/figuras.js?v=0.10.0-4a6061db"></script>
+<script defer src="src/acceso.js?v=0.10.0-4a6061db"></script>
+<script type="module" src="src/servidor_en_navegador.js?v=0.10.0-4a6061db"></script>
+<script type="module" src="src/app.js?v=0.10.0-4a6061db"></script>
+</head>
+<body class="casa">
+<a class="casa-saltar" href="#principal">Ir al contenido</a>
+<svg width="0" height="0" class="casa-oculto" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.8"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.8"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.8"/></g></symbol>
+    <symbol id="i-cartera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-pendientes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.8 15 2.2 2.2 4.4-4.4"/></g></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></g></symbol>
+    <symbol id="i-enlace" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 13.5h10v7H7z"/></g></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-tabla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></g></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></g></symbol>
+    <symbol id="i-historial" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6M12 8v4.5l3 1.8"/></g></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></g></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 8a2 2 0 0 0 2-2h13a2 2 0 0 0 2 2v2.5a2 2 0 0 0 0 3V16a2 2 0 0 0-2 2h-13a2 2 0 0 0-2-2v-2.5a2 2 0 0 0 0-3z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 2"/></g></symbol>
+    <symbol id="i-asistente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7v7a2.5 2.5 0 0 1-2.5 2.5H8z"/><path d="M12 7.6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z"/></g></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.2M12 17.2v.1"/></g></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></g></symbol>
+    <symbol id="i-fijar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4"/><path d="M9 15l-4.5 4.5"/><path d="M14.5 4l5.5 5.5"/></g></symbol>
+    <symbol id="i-actualizar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 4v4.6h-4.6"/></g></symbol>
+    <symbol id="i-reportar" viewBox="0 0 24 24"><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 8v3M12 14v.01" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-bandeja" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5 6.2 5.6A1.5 1.5 0 0 1 7.6 4.5h8.8a1.5 1.5 0 0 1 1.4 1.1L20 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13.5h4.5l1.2 2.2h4.6l1.2-2.2H20"/></g></symbol>
+    <symbol id="i-mesa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-dictamen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h4.5"/></g></symbol>
+    <symbol id="i-pagos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10.5h18M7 15h3"/></g></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5h6v6M19.5 4.5 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></g></symbol>
+    <symbol id="i-equipo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.6 14.4a4.6 4.6 0 0 1 4.9 5.1"/></g></symbol>
+    <symbol id="i-atras" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5h-6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M10.5 12h10M17 8.5l3.5 3.5-3.5 3.5"/></g></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="casa-acceso" id="acceso" data-figura="punto">
+  <canvas class="casa-acceso-lienzo" aria-hidden="true"></canvas>
+  <div class="casa-acceso-arriba">
+    <img class="casa-acceso-logo" src="img/logo_era.svg" alt="ERA">
+    <p class="casa-acceso-nombre" data-nombre="Dynamic">Dynamic</p>
+  </div>
+  <main class="casa-acceso-hoja">
+    <div class="casa-acceso-caja" id="cargando" aria-live="polite">
+      <h1 id="cargandoTitulo">Preparando la consulta</h1>
+      <p id="cargandoTexto">Preparando los datos de la demostración</p>
+      <div class="casa-acceso-acciones"><button type="button" id="btnRecargar" class="casa-boton" hidden>Volver a cargar</button></div>
+    </div>
+    <div class="casa-acceso-caja" id="entrar" hidden>
+      <h1>Inicia sesión</h1>
+      <p>Entra con tu cuenta de ERA, la misma de Outlook y Teams.</p>
+      <p id="errorAcceso" class="casa-aviso casa-aviso--mal error" role="alert" hidden></p>
+      <div class="casa-acceso-acciones"><button type="button" id="btnEntrar" class="casa-acceso-ms"><svg class="ms-logo" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg><span>Iniciar sesión con Microsoft</span></button></div>
+      <p class="casa-acceso-nota">Si abriste el enlace desde Outlook o Teams y no avanza, cópialo y ábrelo en Edge o Chrome.</p>
+    </div>
+    <div class="casa-acceso-pie"><button class="casa-acceso-pausa" type="button"></button><span id="accesoVersion"></span></div>
+  </main>
+</div>
+
+<div id="marco" hidden>
+  <aside class="casa-menu sc-lateral" id="lateral" aria-label="Funcionalidades">
+    <a class="casa-menu-marca" href="#/inicio" aria-label="ERA, Dynamic. Ir al inicio"><img class="casa-logo" src="img/logo_era_192x48.png" alt="" width="80" height="20"><img class="casa-simbolo" src="img/simbolo_era.png" alt="" width="18" height="24"><span class="casa-menu-texto">Dynamic</span></a>
+    <nav id="menu" class="sc-menu" aria-label="Menú principal"></nav>
+    <div class="casa-menu-pie"><button class="casa-menu-opcion sc-item en-menu" type="button" id="btnTemaMenu"></button><a class="casa-menu-opcion sc-item" id="ligaReportar" hidden></a><button class="casa-menu-opcion sc-item en-menu" type="button" id="btnSalirMenu" hidden><svg class="casa-icono" aria-hidden="true"><use href="#i-salir"/></svg><span class="casa-menu-texto">Salir</span></button><button class="casa-menu-opcion sc-item solo-ancho" type="button" id="btnFijar" aria-pressed="false"></button></div>
+  </aside>
+  <div class="casa-velo era-velo casa-solo-telefono" id="velo" aria-hidden="true"></div>
+  <div class="casa-cuerpo sc-cuerpo">
+    <div id="avisoSintetico" class="casa-franja" hidden><span><b>Demostración:</b> los siniestros, los nombres y los montos son inventados. Lo que hagas aquí sólo se guarda en tu navegador.</span><button type="button" class="casa-liga" id="btnEmpezarDeNuevo">Empezar de nuevo</button></div>
+    <header class="casa-cabecera sc-cabecera">
+      <button class="casa-boton casa-boton--icono casa-solo-telefono" type="button" id="btnMenu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="lateral"><svg class="casa-icono" aria-hidden="true"><use href="#i-menu"/></svg></button>
+            <a class="casa-regresar" id="regresar" href="#/inicio" hidden><svg class="casa-icono" aria-hidden="true"><use href="#i-atras"/></svg><span class="casa-regresar-texto"></span></a>
+      <p class="casa-titulo" id="tituloVista">Inicio</p>
+      <nav class="trayecto" id="trayecto" hidden><span class="trayecto-cual"></span><button type="button" class="casa-boton casa-boton--llano" value="-1" data-foco="trayecto:-1"><svg aria-hidden="true"><use href="#i-atras"/></svg><span>Anterior</span></button><button type="button" class="casa-boton casa-boton--llano" value="1" data-foco="trayecto:1"><span>Siguiente</span><svg aria-hidden="true"><use href="#i-flecha"/></svg></button></nav>
+      <form id="formaBusqueda" class="casa-buscar" role="search" autocomplete="off" hidden>
+        <svg class="casa-icono" aria-hidden="true"><use href="#i-lupa"/></svg>
+        <label for="q" class="casa-oculto">Consultar un siniestro por cualquier referencia</label>
+        <input id="q" name="q" type="search" placeholder="Referencia, DR, Alpex o asegurado" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false" title="También con Ctrl K">
+        <div id="sugerencias" class="sugerencias" hidden>
+          <p id="sugerenciasTitulo" class="casa-nota" role="status" aria-live="polite"></p>
+          <ul id="sugerenciasLista" role="listbox" aria-labelledby="sugerenciasTitulo"></ul>
+        </div>
+      </form>
+      <div class="casa-herramientas">
+        <span class="casa-lectura" id="lectura"></span>
+        <button type="button" id="btnActualizar" class="casa-boton casa-boton--icono" data-foco="actualizar" aria-label="Actualizar" hidden><svg class="casa-icono" aria-hidden="true"><use href="#i-actualizar"/></svg></button>
+        <div class="casa-ancla avisos-envoltura">
+          <button type="button" id="btnAvisos" class="casa-boton casa-boton--icono" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelAvisos" aria-label="Incidencias" hidden><svg class="casa-icono" aria-hidden="true"><use href="#i-campana"/></svg><b id="avisosCuenta" hidden></b></button>
+          <section id="panelAvisos" class="casa-desplegable panel-avisos" role="dialog" aria-labelledby="t-avisos" hidden>
+            <header><h2 id="t-avisos">Incidencias</h2><p id="avisosResumen" class="casa-nota"></p></header>
+            <ul id="avisosLista" class="avisos-lista"></ul>
+            <footer><a class="casa-liga" href="#/incidencias" id="avisosVerTodas">Ver todas las incidencias</a><button type="button" id="btnNotificar" class="casa-liga">Activar avisos del navegador</button></footer>
+          </section>
+        </div>
+        <button type="button" id="btnTema" class="casa-boton casa-boton--icono" aria-label="Cambiar a tema oscuro"></button>
+        <div id="sesion" class="sesion" hidden>
+          <span id="iniciales" class="casa-iniciales iniciales" aria-hidden="true"></span>
+          <span class="sesion-texto"><b id="usuario"></b><small id="sesionRol">Operación de siniestros</small></span>
+          <button type="button" id="btnSalir" class="casa-boton casa-boton--llano casa-boton--chico">Salir</button>
+        </div>
+      </div>
+    </header>
+    <div class="casa-leyendo" aria-hidden="true"></div>
+<main id="principal" tabindex="-1" hidden>
+    <section id="vista-inicio" class="vista" hidden aria-labelledby="t-inicio"></section>
+
+    <section id="vista-consulta" class="vista" hidden>
+    <div id="buscando" class="casa-hoja buscando" hidden aria-live="polite">
+      <h2>Buscando <span id="buscandoTermino"></span></h2>
+      <ol id="pasosBusqueda" class="pasos-busqueda">
+        <li>Referencias de Dynamic</li>
+        <li>Referencias del bróker, la cedente, DR y Alpex</li>
+        <li>Requerimientos de la mesa de control</li>
+      </ol>
+    </div>
+    <div id="resultado" class="resultado"></div>
+  </section>
+
+  <section id="vista-cartera" class="vista" hidden aria-labelledby="t-cartera"></section>
+  <section id="vista-pendientes" class="vista" hidden aria-labelledby="t-pendientes"></section>
+  <section id="vista-incidencias" class="vista" hidden aria-labelledby="t-incidencias"></section>
+  <section id="vista-tickets" class="vista" hidden aria-labelledby="t-tickets"></section>
+  <section id="vista-asistente" class="vista" hidden aria-labelledby="t-asistente"></section>
+  <section id="vista-bandeja" class="vista" hidden aria-labelledby="t-bandeja"></section>
+  <section id="vista-requerimientos" class="vista" hidden aria-labelledby="t-requerimientos"></section>
+  <section id="vista-carga" class="vista" hidden aria-labelledby="t-carga"></section>
+</main>
+<footer class="casa-pie" id="pie" hidden>
+      <span id="pieVersion"></span>
+    </footer>
+  </div>
+</div>
+
+<dialog id="dlgTicket" class="casa-dialogo" aria-labelledby="t-dlg">
+  <form id="formaTicket" method="dialog" novalidate>
+    <header class="dialogo-cabeza"><h2 id="t-dlg">Nuevo ticket</h2><button type="button" class="casa-boton casa-boton--icono" id="btnCerrarDlg" aria-label="Cerrar"><svg class="casa-icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></header>
+    <p id="dlgContexto"></p>
+    <div class="campos">
+      <div class="casa-campo"><label for="tkTipo">Tipo</label><select id="tkTipo" class="casa-entrada" required></select></div>
+      <div class="casa-campo"><label for="tkPrioridad">Prioridad</label><select id="tkPrioridad" class="casa-entrada" required></select></div>
+      <div class="casa-campo ancho"><label for="tkFolio">Siniestro <small class="casa-opcional">opcional</small></label><input id="tkFolio" class="casa-entrada" autocomplete="off" spellcheck="false" placeholder="Cualquier referencia o el asegurado"></div>
+      <div class="casa-campo ancho"><label for="tkTitulo">Título</label><input id="tkTitulo" class="casa-entrada" required maxlength="120" placeholder="Qué pasa, en una línea"></div>
+      <div class="casa-campo ancho"><label for="tkDescripcion">Descripción</label><textarea id="tkDescripcion" class="casa-entrada" rows="4" maxlength="2000" placeholder="Qué viste, qué esperabas y qué necesitas"></textarea></div>
+    </div>
+    <p id="tkError" class="casa-aviso casa-aviso--mal error" role="alert" hidden></p>
+    <p class="casa-nota" id="tkNotaGuardado" hidden></p>
+    <footer class="casa-dialogo-pie"><button type="button" class="casa-boton" id="btnCancelarDlg">Cancelar</button><button type="submit" class="casa-boton casa-boton--accion" id="btnGuardarTicket">Abrir ticket</button></footer>
+  </form>
+</dialog>
+
+<dialog id="dlgAccion" class="casa-dialogo" aria-labelledby="t-accion">
+  <form id="formaAccion" method="dialog" novalidate>
+    <header class="dialogo-cabeza"><h2 id="t-accion">Acción</h2><button type="button" class="casa-boton casa-boton--icono" id="btnCerrarAccion" aria-label="Cerrar"><svg class="casa-icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button></header>
+    <p id="accionContexto"></p>
+    <div class="campos" id="accionCampos"></div>
+    <p id="accionError" class="casa-aviso casa-aviso--mal error" role="alert" hidden></p>
+    <footer class="casa-dialogo-pie"><button type="button" class="casa-boton" id="btnCancelarAccion">Cancelar</button><button type="button" class="casa-boton" id="btnGuardarOtra" hidden></button><button type="submit" class="casa-boton casa-boton--accion" id="btnGuardarAccion">Guardar</button></footer>
+  </form>
+  <datalist id="listaPersonasAccion"></datalist>
+</dialog>
+
+<dialog id="dlgSesion" class="casa-dialogo" role="alertdialog" aria-labelledby="t-sesion" aria-describedby="sesionTexto">
+  <h2 id="t-sesion"></h2>
+  <p id="sesionTexto"></p>
+  <p id="sesionCuenta"></p>
+  <p class="casa-aviso casa-aviso--mal error" role="alert" hidden></p>
+  <footer class="casa-dialogo-pie"><button type="button" class="casa-boton casa-boton--accion"></button></footer>
+</dialog>
+
+<div id="tooltip" class="casa-globo" role="tooltip" hidden></div>
+<div id="aviso" class="casa-mensaje aviso-flotante" role="status" aria-live="polite" hidden></div>
+<div id="veloDialogo" class="era-velo" aria-hidden="true"></div>
+
+</body>
+</html>
